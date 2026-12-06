@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111214">
+  <title>Galería de fotos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1 id="titulo">Galería de fotos</h1>
+    <p id="contador" class="contador" aria-live="polite"></p>
+    <div id="bloque-todas" class="bloque-todas" hidden>
+      <a id="btn-todas" class="boton" href="#" target="_blank" rel="noopener">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        Descargar todas
+      </a>
+      <p id="ayuda-todas" class="ayuda"></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Mensaje mientras se cargan las fotos -->
+    <div id="cargando" class="estado">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Cargando fotos…</p>
+    </div>
+
+    <!-- Mensaje de error (oculto hasta que haga falta) -->
+    <div id="error" class="estado estado-error" hidden>
+      <p id="error-texto"></p>
+      <button id="btn-reintentar" class="boton" type="button">Reintentar</button>
+    </div>
+
+    <!-- Aquí se dibujan las miniaturas -->
+    <ul id="galeria" class="galeria" hidden></ul>
+  </main>
+
+  <!-- Vista en grande -->
+  <div id="visor" class="visor" role="dialog" aria-modal="true" aria-label="Vista de la foto" hidden>
+    <div class="visor-barra">
+      <span id="visor-posicion" class="visor-posicion"></span>
+      <button id="visor-cerrar" class="visor-boton-icono" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="visor-escenario" class="visor-escenario">
+      <div id="visor-spinner" class="spinner" aria-hidden="true"></div>
+      <img id="visor-img" alt="">
+      <p id="visor-error" class="visor-error" hidden>No se pudo cargar esta foto. Puedes intentar descargarla.</p>
+    </div>
+
+    <button id="visor-anterior" class="visor-flecha visor-flecha-izq" type="button" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button id="visor-siguiente" class="visor-flecha visor-flecha-der" type="button" aria-label="Foto siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="visor-pie">
+      <button id="visor-descargar" class="boton" type="button">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <span>Descargar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Avisos breves (descarga terminada, errores) -->
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="js/drive-api.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

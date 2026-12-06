@@ -1,0 +1,145 @@
+// =============================================================
+//  app.js — Arranque de la página, descargas y mensajes
+// =============================================================
+
+(() => {
+  const config = window.GALERIA_CONFIG || {};
+
+  const el = {
+    titulo: document.getElementById("titulo"),
+    contador: document.getElementById("contador"),
+    cargando: document.getElementById("cargando"),
+    error: document.getElementById("error"),
+    errorTexto: document.getElementById("error-texto"),
+    reintentar: document.getElementById("btn-reintentar"),
+    galeria: document.getElementById("galeria"),
+    bloqueTodas: document.getElementById("bloque-todas"),
+    btnTodas: document.getElementById("btn-todas"),
+    ayudaTodas: document.getElementById("ayuda-todas"),
+    aviso: document.getElementById("aviso"),
+  };
+
+  let fotos = [];
+  let visorListo = false;
+
+  // ---------- Estados de la página ----------
+  function mostrar(estado) {
+    el.cargando.hidden = estado !== "cargando";
+    el.error.hidden = estado !== "error";
+    el.galeria.hidden = estado !== "galeria";
+  }
+
+  function mostrarError(mensaje) {
+    el.errorTexto.textContent = mensaje;
+    el.contador.textContent = "";
+    mostrar("error");
+  }
+
+  // ---------- Avisos breves ----------
+  let temporizadorAviso = null;
+  function avisar(texto, tipo) {
+    el.aviso.textContent = texto;
+    el.aviso.className = "aviso" + (tipo === "error" ? " aviso-error" : "");
+    el.aviso.hidden = false;
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => { el.aviso.hidden = true; }, tipo === "error" ? 7000 : 3500);
+  }
+
+  // ---------- Descarga individual ----------
+  function guardarArchivo(blob, nombre) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // Se libera la memoria un rato después (el navegador ya tomó el archivo).
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  function marcarOcupado(boton, ocupado) {
+    if (!boton) return;
+    boton.disabled = ocupado;
+    boton.classList.toggle("ocupado", ocupado);
+    const texto = boton.querySelector("span");
+    if (texto) texto.textContent = ocupado ? "Descargando…" : "Descargar";
+  }
+
+  async function descargar(indice, boton) {
+    const foto = fotos[indice];
+    if (!foto || (boton && boton.disabled)) return;
+
+    marcarOcupado(boton, true);
+    try {
+      const blob = await DriveAPI.obtenerArchivo(foto, config.API_KEY);
+      guardarArchivo(blob, foto.name);
+      avisar(`Descargada: ${foto.name}`);
+    } catch (e) {
+      console.error(e);
+      if (e instanceof DriveAPI.ErrorGaleria && /conexión/.test(e.message)) {
+        avisar(`No se pudo descargar ${foto.name}. ${e.message}`, "error");
+      } else {
+        // Respaldo: descarga directa desde Google Drive.
+        avisar("Probando la descarga directa desde Google Drive…");
+        const a = document.createElement("a");
+        a.href = DriveAPI.urlDescargaDirecta(foto);
+        a.target = "_blank";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    } finally {
+      marcarOcupado(boton, false);
+    }
+  }
+
+  // ---------- Carga inicial ----------
+  async function cargar() {
+    mostrar("cargando");
+    try {
+      fotos = await DriveAPI.listarFotos(config.FOLDER_ID, config.API_KEY);
+    } catch (e) {
+      console.error(e);
+      mostrarError(
+        e instanceof DriveAPI.ErrorGaleria
+          ? e.message
+          : "Ocurrió un error inesperado al cargar las fotos."
+      );
+      return;
+    }
+
+    if (fotos.length === 0) {
+      mostrarError("La carpeta no tiene fotos (o no está compartida como «Cualquier persona con el enlace»).");
+      return;
+    }
+
+    el.contador.textContent = fotos.length === 1 ? "1 foto" : `${fotos.length} fotos`;
+
+    if (!visorListo) {
+      Visor.iniciar(fotos, {
+        alDescargar: descargar,
+        alCerrar: (i) => Galeria.enfocar(el.galeria, i),
+      });
+      visorListo = true;
+    }
+    Galeria.dibujar(el.galeria, fotos, (i) => Visor.abrir(i), descargar);
+    mostrar("galeria");
+  }
+
+  // ---------- Inicio ----------
+  if (config.TITULO) {
+    el.titulo.textContent = config.TITULO;
+    document.title = config.TITULO;
+  }
+
+  if (config.URL_DESCARGAR_TODAS) {
+    el.btnTodas.href = config.URL_DESCARGAR_TODAS;
+    el.ayudaTodas.textContent = config.AYUDA_DESCARGAR_TODAS || "";
+    el.bloqueTodas.hidden = false;
+  }
+
+  el.reintentar.addEventListener("click", cargar);
+  cargar();
+})();
