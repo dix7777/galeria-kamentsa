@@ -186,6 +186,15 @@ main {
   gap: 8px;
 }
 .bloque-todas[hidden] { display: none; }
+.boton-azul { background: #2f7cf6; color: #fff; }
+.boton-azul:hover { filter: none; background: #4a8ff8; }
+.una-a-una {
+  margin: 14px 0 0;
+  color: var(--texto);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.una-a-una[hidden] { display: none; }
 .ayuda {
   margin: 0;
   color: var(--texto-suave);
@@ -272,8 +281,18 @@ body.sin-scroll { overflow: hidden; }
   align-items: center;
   justify-content: center;
   padding: 0 8px;
-  touch-action: pan-y pinch-zoom;
+  overflow: hidden;          /* la foto ampliada no tapa la barra ni "Descargar" */
+  touch-action: none;        /* el zoom lo maneja la página, no el navegador */
+  cursor: zoom-in;
 }
+/* Todo el visor bloquea el zoom de la página (el zoom es solo de la foto) */
+.visor { touch-action: none; }
+.visor.ampliado .visor-escenario { cursor: grab; }
+.visor.ampliado .visor-escenario:active { cursor: grabbing; }
+.visor-barra, .visor-pie, .visor-flecha { position: relative; z-index: 2; }
+.visor-flecha { position: absolute; }
+/* Con la foto ampliada se ocultan las flechas para no estorbar */
+.visor.ampliado .visor-flecha { opacity: 0; pointer-events: none; }
 .visor-escenario .spinner { position: absolute; }
 .visor-escenario .spinner[hidden] { display: none; }
 
@@ -283,9 +302,14 @@ body.sin-scroll { overflow: hidden; }
   object-fit: contain;
   opacity: 0;
   transition: opacity 0.25s ease;
+  transform-origin: center center;
+  will-change: transform;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
+#visor-img.con-transicion { transition: opacity 0.25s ease, transform 0.25s ease; }
 #visor-img.visible { opacity: 1; }
 
 .visor-error { color: var(--error); text-align: center; padding: 0 20px; }

@@ -21,4 +21,8 @@ window.GALERIA_CONFIG = {
 
   // Texto de ayuda que aparece bajo el botón "Descargar todas".
   AYUDA_DESCARGAR_TODAS: "Se abrirá Google Drive: ahí descarga el archivo FOTOS.zip (3,6 GB).",
+
+  // Texto que aparece debajo, invitando a descargar las fotos por separado.
+  // Déjalo vacío ("") si no quieres mostrarlo.
+  TEXTO_UNA_A_UNA: "👇 O descarga solo las fotos que quieras 👇",
 };

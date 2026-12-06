@@ -140,6 +140,12 @@
     el.bloqueTodas.hidden = false;
   }
 
+  const unaAUna = document.getElementById("texto-una-a-una");
+  if (config.TEXTO_UNA_A_UNA) {
+    unaAUna.textContent = config.TEXTO_UNA_A_UNA;
+    unaAUna.hidden = false;
+  }
+
   el.reintentar.addEventListener("click", cargar);
   cargar();
 })();
