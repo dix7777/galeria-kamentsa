@@ -13,9 +13,6 @@
     errorTexto: document.getElementById("error-texto"),
     reintentar: document.getElementById("btn-reintentar"),
     galeria: document.getElementById("galeria"),
-    bloqueTodas: document.getElementById("bloque-todas"),
-    btnTodas: document.getElementById("btn-todas"),
-    ayudaTodas: document.getElementById("ayuda-todas"),
     aviso: document.getElementById("aviso"),
   };
 
@@ -154,12 +151,6 @@
   if (config.TITULO) {
     el.titulo.textContent = config.TITULO;
     document.title = config.TITULO;
-  }
-
-  if (config.URL_DESCARGAR_TODAS) {
-    el.btnTodas.href = config.URL_DESCARGAR_TODAS;
-    el.ayudaTodas.textContent = config.AYUDA_DESCARGAR_TODAS || "";
-    el.bloqueTodas.hidden = false;
   }
 
   const unaAUna = document.getElementById("texto-una-a-una");

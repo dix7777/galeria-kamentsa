@@ -15,14 +15,7 @@ window.GALERIA_CONFIG = {
   // Clave de API de Google Cloud (restringida a tu página y a Google Drive API).
   API_KEY: "AIzaSyBmEW2rgcqjKFCc6boifrzy6usVd2W3tq0",
 
-  // Carpeta que se abre con el botón "Descargar todas".
-  // (Es la subcarpeta "Todas las fotos (.ZIP)", donde está FOTOS.zip.)
-  URL_DESCARGAR_TODAS: "https://drive.google.com/drive/folders/1cuBPsfbsYqrvr__AcpIU5AlOLu3T6aJB",
-
-  // Texto de ayuda que aparece bajo el botón "Descargar todas".
-  AYUDA_DESCARGAR_TODAS: "Se abrirá Google Drive: ahí descarga el archivo FOTOS.zip (3,6 GB).",
-
-  // Texto que aparece debajo, invitando a descargar las fotos por separado.
+  // Texto que aparece bajo el título, invitando a descargar las fotos.
   // Déjalo vacío ("") si no quieres mostrarlo.
-  TEXTO_UNA_A_UNA: "👇 O descarga solo las fotos que quieras 👇",
+  TEXTO_UNA_A_UNA: "👇 Descarga solo las fotos que quieras 👇",
 };

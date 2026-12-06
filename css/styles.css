@@ -33,6 +33,29 @@ html, body {
   font-size: clamp(1.4rem, 4.5vw, 2.2rem);
   font-weight: 700;
   letter-spacing: 0.06em;
+  /* Para que el subrayado mida lo mismo que el texto */
+  display: inline-block;
+  position: relative;
+  padding-bottom: 0.32em;
+}
+/* Subrayado azul con efecto de tiza (se "dibuja" al cargar la página) */
+.encabezado h1::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.05em;
+  height: 0.44em;
+  background: url("../img/subrayado-tiza.svg") no-repeat center / 100% 100%;
+  pointer-events: none;
+  animation: trazar-tiza 0.9s ease-out 0.2s both;
+}
+@keyframes trazar-tiza {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .encabezado h1::after { animation: none; }
 }
 .contador {
   margin: 6px 0 0;
