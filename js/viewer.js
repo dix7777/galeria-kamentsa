@@ -73,6 +73,26 @@ const Visor = (() => {
     aplicarZoom(conTransicion);
   }
 
+  // ---------- Posición del botón Descargar ----------
+  // Con fotos horizontales queda una franja vacía debajo de la foto:
+  // el botón se sube al centro de esa franja. Con fotos verticales
+  // (sin franja) se queda abajo, en su lugar normal.
+  function ubicarBotonDescargar() {
+    const pie = el.descargar.parentElement;
+    if (!abierto || !el.img.classList.contains("visible") || !el.img.offsetHeight) {
+      pie.style.transform = "";
+      return;
+    }
+    const r = el.escenario.getBoundingClientRect();
+    // Borde inferior de la foto sin zoom (la foto está centrada en el escenario).
+    const bordeFoto = r.top + r.height / 2 + el.img.offsetHeight / 2;
+    const finPantalla = el.visor.clientHeight;
+    const centroFranja = (bordeFoto + finPantalla) / 2;
+    const centroNormal = pie.offsetTop + pie.offsetHeight / 2;
+    const subir = Math.min(0, centroFranja - centroNormal);   // solo hacia arriba
+    pie.style.transform = subir ? `translateY(${Math.round(subir)}px)` : "";
+  }
+
   // ---------- Mostrar fotos ----------
   function mostrarFoto() {
     const foto = fotos[indice];
@@ -94,6 +114,7 @@ const Visor = (() => {
       if (miPeticion !== peticion) return;
       el.spinner.hidden = true;
       el.img.classList.add("visible");
+      ubicarBotonDescargar();
     };
     el.img.onerror = () => {
       if (miPeticion !== peticion) return;
@@ -103,6 +124,7 @@ const Visor = (() => {
       } else {
         el.spinner.hidden = true;
         el.error.hidden = false;
+        ubicarBotonDescargar();
       }
     };
     el.img.src = urls[0];
@@ -275,7 +297,9 @@ const Visor = (() => {
     }, { passive: false });
 
     // Si cambia el tamaño de la pantalla (girar el celular), reacomodar.
-    window.addEventListener("resize", () => { if (abierto) aplicarZoom(false); });
+    window.addEventListener("resize", () => {
+      if (abierto) { aplicarZoom(false); ubicarBotonDescargar(); }
+    });
   }
 
   function iniciar(listaFotos, opts) {

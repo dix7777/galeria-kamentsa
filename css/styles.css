@@ -226,8 +226,51 @@ main {
 .miniatura-descargar:focus-visible { opacity: 1; }
 .miniatura-descargar:hover { background: var(--acento); color: #1a1a1a; }
 .miniatura-descargar:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
-.miniatura-descargar.ocupado { opacity: 1; animation: latir 1s ease-in-out infinite; }
-@keyframes latir { 50% { opacity: 0.45; } }
+/* ---------- Animación mientras descarga ---------- */
+/* Botón grande (visor): se llena de izquierda a derecha con el avance
+   y el icono se cambia por un círculo que gira. */
+.boton.ocupado,
+.boton.ocupado:disabled {
+  opacity: 1;
+  cursor: progress;
+  background: linear-gradient(to right, #a2721a var(--progreso, 0%), var(--acento) var(--progreso, 0%));
+  font-variant-numeric: tabular-nums;
+}
+.boton.ocupado .icono,
+.boton.listo .icono { display: none; }
+.boton.ocupado::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2.5px solid rgba(26, 26, 26, 0.25);
+  border-top-color: #1a1a1a;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+  flex-shrink: 0;
+}
+.boton.listo { background: #3fae6a; color: #fff; }
+.boton.listo::before { content: "✓"; font-weight: 700; }
+
+/* Botón redondo de cada miniatura: se llena como un reloj con el avance. */
+.miniatura-descargar.ocupado,
+.miniatura-descargar.listo { opacity: 1; cursor: progress; }
+.miniatura-descargar.ocupado {
+  background: conic-gradient(var(--acento) var(--progreso, 0%), rgba(17, 18, 20, 0.8) 0);
+}
+.miniatura-descargar.ocupado .icono,
+.miniatura-descargar.listo .icono { display: none; }
+.miniatura-descargar.ocupado::before {
+  content: "";
+  width: 55%;
+  height: 55%;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  background: rgba(17, 18, 20, 0.85);
+  animation: girar 0.8s linear infinite;
+}
+.miniatura-descargar.listo { background: #3fae6a; }
+.miniatura-descargar.listo::before { content: "✓"; font-weight: 700; font-size: 16px; }
 
 /* En pantallas táctiles no hay "hover": el botón se ve siempre */
 @media (hover: none) {
@@ -325,6 +368,7 @@ body.sin-scroll { overflow: hidden; }
 }
 /* Botón Descargar del visor: 10 % más grande que los demás */
 .visor-pie .boton { font-size: 1.1rem; padding: 12px 29px; }
+.visor-pie { transition: transform 0.2s ease; }
 
 .visor-flecha {
   position: absolute;

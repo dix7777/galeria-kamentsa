@@ -96,7 +96,8 @@ const DriveAPI = (() => {
   }
 
   // Descarga el archivo original de una foto y lo devuelve como Blob.
-  async function obtenerArchivo(foto, apiKey) {
+  // alProgreso(fraccion): opcional, recibe un número de 0 a 1 mientras descarga.
+  async function obtenerArchivo(foto, apiKey, alProgreso) {
     let respuesta;
     try {
       respuesta = await fetch(`${BASE}/${encodeURIComponent(foto.id)}?alt=media&key=${encodeURIComponent(apiKey)}`);
@@ -106,7 +107,28 @@ const DriveAPI = (() => {
     if (!respuesta.ok) {
       throw new ErrorGaleria(await mensajeDeError(respuesta));
     }
-    return respuesta.blob();
+
+    const total = Number(respuesta.headers.get("Content-Length")) || Number(foto.size) || 0;
+    if (!alProgreso || !total || !respuesta.body) {
+      return respuesta.blob();
+    }
+
+    // Lee el archivo por partes para poder informar el avance.
+    const lector = respuesta.body.getReader();
+    const partes = [];
+    let recibido = 0;
+    try {
+      for (;;) {
+        const { done, value } = await lector.read();
+        if (done) break;
+        partes.push(value);
+        recibido += value.length;
+        alProgreso(Math.min(1, recibido / total));
+      }
+    } catch (_) {
+      throw new ErrorGaleria("Se cortó la conexión durante la descarga. Inténtalo de nuevo.");
+    }
+    return new Blob(partes, { type: respuesta.headers.get("Content-Type") || foto.mimeType || "image/jpeg" });
   }
 
   // Enlace de descarga directa de Drive (respaldo si falla la descarga por la API).

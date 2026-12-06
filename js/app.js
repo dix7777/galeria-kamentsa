@@ -58,22 +58,44 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  function marcarOcupado(boton, ocupado) {
+  // ---------- Estado visual del botón mientras descarga ----------
+  // estado: "descargando" | "listo" | "normal"
+  function estadoBoton(boton, estado, fraccion) {
     if (!boton) return;
-    boton.disabled = ocupado;
-    boton.classList.toggle("ocupado", ocupado);
+    clearTimeout(boton._temporizador);
     const texto = boton.querySelector("span");
-    if (texto) texto.textContent = ocupado ? "Descargando…" : "Descargar";
+    boton.classList.toggle("ocupado", estado === "descargando");
+    boton.classList.toggle("listo", estado === "listo");
+    boton.disabled = estado === "descargando";
+
+    if (estado === "descargando") {
+      const pct = Math.round((fraccion || 0) * 100);
+      boton.style.setProperty("--progreso", `${pct}%`);
+      if (texto) texto.textContent = pct > 0 ? `Descargando ${pct}%` : "Preparando…";
+    } else if (estado === "listo") {
+      boton.style.setProperty("--progreso", "100%");
+      if (texto) texto.textContent = "¡Descargada!";
+      // Vuelve a la normalidad después de un momento.
+      boton._temporizador = setTimeout(() => estadoBoton(boton, "normal"), 1800);
+    } else {
+      boton.style.removeProperty("--progreso");
+      if (texto) texto.textContent = "Descargar";
+    }
   }
 
   async function descargar(indice, boton) {
     const foto = fotos[indice];
     if (!foto || (boton && boton.disabled)) return;
 
-    marcarOcupado(boton, true);
+    let exito = false;
+    estadoBoton(boton, "descargando", 0);
     try {
-      const blob = await DriveAPI.obtenerArchivo(foto, config.API_KEY);
-      guardarArchivo(blob, foto.name);
+      const blob = await DriveAPI.obtenerArchivo(foto, config.API_KEY,
+        (f) => estadoBoton(boton, "descargando", f));
+      // Fecha de hoy dentro de la foto, para que salga de primera en la galería del celular.
+      const conFechaDeHoy = await FechaExif.ponerFecha(blob, new Date());
+      guardarArchivo(conFechaDeHoy, foto.name);
+      exito = true;
       avisar(`Descargada: ${foto.name}`);
     } catch (e) {
       console.error(e);
@@ -91,7 +113,7 @@
         a.remove();
       }
     } finally {
-      marcarOcupado(boton, false);
+      estadoBoton(boton, exito ? "listo" : "normal");
     }
   }
 
