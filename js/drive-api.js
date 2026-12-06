@@ -97,15 +97,35 @@ const DriveAPI = (() => {
 
   // Descarga el archivo original de una foto y lo devuelve como Blob.
   // alProgreso(fraccion): opcional, recibe un número de 0 a 1 mientras descarga.
+  // Si Google rechaza la descarga (por ejemplo, porque bloquea por un rato
+  // una red que hizo muchas descargas seguidas), el navegador lo informa
+  // como un error de red. En ese caso, si sí hay internet, se lanza un
+  // error de tipo "rechazada" para que la página use la descarga directa.
   async function obtenerArchivo(foto, apiKey, alProgreso) {
+    if (navigator.onLine === false) {
+      throw new ErrorGaleria("No hay conexión a internet.");
+    }
     let respuesta;
     try {
       respuesta = await fetch(`${BASE}/${encodeURIComponent(foto.id)}?alt=media&key=${encodeURIComponent(apiKey)}`);
     } catch (_) {
-      throw new ErrorGaleria("No hay conexión a internet o no se pudo contactar con Google Drive.");
+      if (navigator.onLine === false) throw new ErrorGaleria("No hay conexión a internet.");
+      const e = new ErrorGaleria("Google Drive no entregó la foto por esta vía.");
+      e.rechazada = true;
+      throw e;
     }
+    return leerFoto(respuesta, foto, alProgreso);
+  }
+
+  // Lee la respuesta como foto, informando el avance.
+  async function leerFoto(respuesta, foto, alProgreso) {
     if (!respuesta.ok) {
       throw new ErrorGaleria(await mensajeDeError(respuesta));
+    }
+    const tipo = respuesta.headers.get("Content-Type") || "";
+    if (tipo && !tipo.startsWith("image/") && !tipo.startsWith("application/octet-stream")) {
+      // Google a veces responde con una página de aviso en lugar de la foto.
+      throw new ErrorGaleria("Google Drive no entregó la foto en este momento.");
     }
 
     const total = Number(respuesta.headers.get("Content-Length")) || Number(foto.size) || 0;
@@ -131,7 +151,8 @@ const DriveAPI = (() => {
     return new Blob(partes, { type: respuesta.headers.get("Content-Type") || foto.mimeType || "image/jpeg" });
   }
 
-  // Enlace de descarga directa de Drive (respaldo si falla la descarga por la API).
+  // Enlace de descarga directa de Drive (respaldo: lo abre el navegador;
+  // en este caso la foto se guarda con su fecha original).
   function urlDescargaDirecta(foto) {
     return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(foto.id)}`;
   }

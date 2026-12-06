@@ -103,7 +103,7 @@
         avisar(`No se pudo descargar ${foto.name}. ${e.message}`, "error");
       } else {
         // Respaldo: descarga directa desde Google Drive.
-        avisar("Probando la descarga directa desde Google Drive…");
+        avisar("Descargando directamente desde Google Drive…");
         const a = document.createElement("a");
         a.href = DriveAPI.urlDescargaDirecta(foto);
         a.target = "_blank";
