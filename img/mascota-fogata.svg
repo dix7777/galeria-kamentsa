@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" shape-rendering="crispEdges">
+  <!-- Mascota asando en la fogata. Ciclo de 6 s:
+       0-3 s asa | 3-3,5 s llamarada | cara con hollín | parpadea | 4,5-5,2 s se sacude | repite -->
+  <style>
+    .palo   { transform-box: fill-box; transform-origin: 0% 100%; animation: asar 6s ease-in-out infinite; }
+    .llamas { transform-box: fill-box; transform-origin: 50% 100%; animation: llamarada 6s steps(2, end) infinite; }
+    .fuego-a { animation: cuadro-a .5s steps(1, end) infinite; }
+    .fuego-b { animation: cuadro-b .5s steps(1, end) infinite; }
+    .hollin { opacity: 0; animation: hollin 6s steps(1, end) infinite; }
+    .ojo    { transform-box: fill-box; transform-origin: 50% 50%; animation: parpadeo 6s steps(1, end) infinite; }
+    .cabeza { animation: sacudir 6s steps(1, end) infinite; }
+    .humo   { opacity: 0; animation: humo 6s steps(4, end) infinite; }
+    .humo2  { animation-name: humo-tarde; }
+    .ceniza { opacity: 0; animation: ceniza 6s steps(3, end) infinite; }
+    .chispa { animation: chispa 1.8s steps(6, end) infinite; }
+    .ch2 { animation-delay: -.6s; }
+    .ch3 { animation-delay: -1.2s; }
+
+    @keyframes asar {
+      0%, 25%, 50% { transform: rotate(0deg); }
+      12.5%, 37.5% { transform: rotate(-6deg); }
+      52.5% { transform: rotate(-12deg); }
+      62%, 87.5%, 100% { transform: rotate(0deg); }
+      94% { transform: rotate(-6deg); }
+    }
+    @keyframes llamarada {
+      0%, 50% { transform: scale(1); }
+      52% { transform: scale(1.2, 1.4) skewX(6deg); }
+      54% { transform: scale(1.3, 1.65) skewX(12deg); }
+      56% { transform: scale(1.15, 1.3) skewX(5deg); }
+      58%, 100% { transform: scale(1); }
+    }
+    @keyframes cuadro-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes cuadro-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes hollin {
+      0% { opacity: 0; }
+      53% { opacity: 1; }
+      79% { opacity: .75; }
+      83% { opacity: .4; }
+      86% { opacity: 0; }
+    }
+    @keyframes parpadeo {
+      0% { transform: scaleY(1); }
+      62.5% { transform: scaleY(.1); }
+      64% { transform: scaleY(1); }
+      67.5% { transform: scaleY(.1); }
+      69% { transform: scaleY(1); }
+    }
+    @keyframes sacudir {
+      0% { transform: translateX(0); }
+      75% { transform: translateX(-2px); }
+      76.5% { transform: translateX(2px); }
+      78% { transform: translateX(-2px); }
+      79.5% { transform: translateX(2px); }
+      81% { transform: translateX(-2px); }
+      82.5% { transform: translateX(2px); }
+      84% { transform: translateX(-1px); }
+      85.5% { transform: translateX(0); }
+    }
+    @keyframes humo {
+      0%, 53% { opacity: 0; transform: translateY(0); }
+      54% { opacity: .8; transform: translateY(0); }
+      66% { opacity: 0; transform: translateY(-7px); }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+    @keyframes humo-tarde {
+      0%, 56% { opacity: 0; transform: translateY(0); }
+      57% { opacity: .8; transform: translateY(0); }
+      69% { opacity: 0; transform: translateY(-7px); }
+      100% { opacity: 0; transform: translateY(-7px); }
+    }
+    @keyframes ceniza {
+      0%, 75% { opacity: 0; transform: translateY(0); }
+      76% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 0; transform: translateY(12px); }
+    }
+    @keyframes chispa {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-12px); }
+    }
+    /* Quien pidió "reducir movimiento" en su equipo ve el icono quieto */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <!-- Chispas -->
+  <rect class="chispa" x="49" y="13" width="1" height="1" fill="#f8c446"/>
+  <rect class="chispa ch2" x="55" y="15" width="1" height="1" fill="#f8c446"/>
+  <rect class="chispa ch3" x="46" y="17" width="1" height="1" fill="#f8c446"/>
+
+  <!-- Fuego (detrás de la leña) -->
+  <g class="llamas">
+    <g class="fuego-a">
+      <rect x="52" y="16" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="18" width="4" height="2" fill="#f8c446"/>
+      <rect x="50" y="20" width="2" height="2" fill="#f8c446"/>
+      <rect x="54" y="20" width="2" height="2" fill="#f8c446"/>
+      <rect x="60" y="20" width="2" height="2" fill="#f8c446"/>
+      <rect x="52" y="20" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="22" width="2" height="2" fill="#f8c446"/>
+      <rect x="54" y="22" width="2" height="2" fill="#f8c446"/>
+      <rect x="60" y="22" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="22" width="4" height="2" fill="#f08c32"/>
+      <rect x="46" y="24" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="24" width="2" height="2" fill="#f8c446"/>
+      <rect x="60" y="24" width="2" height="2" fill="#f8c446"/>
+      <rect x="48" y="24" width="4" height="2" fill="#f08c32"/>
+      <rect x="54" y="24" width="2" height="2" fill="#f08c32"/>
+      <rect x="52" y="24" width="2" height="2" fill="#e2602e"/>
+      <rect x="44" y="26" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="26" width="2" height="2" fill="#f8c446"/>
+      <rect x="46" y="26" width="2" height="2" fill="#f08c32"/>
+      <rect x="54" y="26" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="26" width="6" height="2" fill="#e2602e"/>
+      <rect x="44" y="28" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="28" width="4" height="2" fill="#f8c446"/>
+      <rect x="46" y="28" width="2" height="2" fill="#f08c32"/>
+      <rect x="54" y="28" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="28" width="2" height="2" fill="#e2602e"/>
+      <rect x="52" y="28" width="2" height="2" fill="#e2602e"/>
+      <rect x="50" y="28" width="2" height="2" fill="#ffeeaa"/>
+      <rect x="44" y="30" width="2" height="2" fill="#f8c446"/>
+      <rect x="58" y="30" width="2" height="2" fill="#f8c446"/>
+      <rect x="46" y="30" width="2" height="2" fill="#f08c32"/>
+      <rect x="56" y="30" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="30" width="2" height="2" fill="#e2602e"/>
+      <rect x="54" y="30" width="2" height="2" fill="#e2602e"/>
+      <rect x="50" y="30" width="4" height="2" fill="#ffeeaa"/>
+      <rect x="46" y="32" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="32" width="2" height="2" fill="#f8c446"/>
+      <rect x="48" y="32" width="2" height="2" fill="#e2602e"/>
+      <rect x="54" y="32" width="2" height="2" fill="#e2602e"/>
+      <rect x="50" y="32" width="4" height="2" fill="#ffeeaa"/>
+      <rect x="48" y="34" width="2" height="2" fill="#f8c446"/>
+      <rect x="54" y="34" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="34" width="4" height="2" fill="#e2602e"/>
+    </g>
+    <g class="fuego-b">
+      <rect x="50" y="16" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="18" width="4" height="2" fill="#f8c446"/>
+      <rect x="48" y="20" width="2" height="2" fill="#f8c446"/>
+      <rect x="52" y="20" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="20" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="22" width="2" height="2" fill="#f8c446"/>
+      <rect x="54" y="22" width="2" height="2" fill="#f8c446"/>
+      <rect x="60" y="22" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="22" width="4" height="2" fill="#f08c32"/>
+      <rect x="46" y="24" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="24" width="2" height="2" fill="#f8c446"/>
+      <rect x="60" y="24" width="2" height="2" fill="#f8c446"/>
+      <rect x="48" y="24" width="2" height="2" fill="#f08c32"/>
+      <rect x="52" y="24" width="4" height="2" fill="#f08c32"/>
+      <rect x="50" y="24" width="2" height="2" fill="#e2602e"/>
+      <rect x="44" y="26" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="26" width="4" height="2" fill="#f8c446"/>
+      <rect x="46" y="26" width="2" height="2" fill="#f08c32"/>
+      <rect x="54" y="26" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="26" width="6" height="2" fill="#e2602e"/>
+      <rect x="44" y="28" width="2" height="2" fill="#f8c446"/>
+      <rect x="58" y="28" width="2" height="2" fill="#f8c446"/>
+      <rect x="46" y="28" width="2" height="2" fill="#f08c32"/>
+      <rect x="56" y="28" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="28" width="4" height="2" fill="#e2602e"/>
+      <rect x="54" y="28" width="2" height="2" fill="#e2602e"/>
+      <rect x="52" y="28" width="2" height="2" fill="#ffeeaa"/>
+      <rect x="44" y="30" width="2" height="2" fill="#f8c446"/>
+      <rect x="58" y="30" width="2" height="2" fill="#f8c446"/>
+      <rect x="46" y="30" width="2" height="2" fill="#f08c32"/>
+      <rect x="56" y="30" width="2" height="2" fill="#f08c32"/>
+      <rect x="48" y="30" width="2" height="2" fill="#e2602e"/>
+      <rect x="54" y="30" width="2" height="2" fill="#e2602e"/>
+      <rect x="50" y="30" width="4" height="2" fill="#ffeeaa"/>
+      <rect x="46" y="32" width="2" height="2" fill="#f8c446"/>
+      <rect x="56" y="32" width="2" height="2" fill="#f8c446"/>
+      <rect x="48" y="32" width="2" height="2" fill="#e2602e"/>
+      <rect x="54" y="32" width="2" height="2" fill="#e2602e"/>
+      <rect x="50" y="32" width="4" height="2" fill="#ffeeaa"/>
+      <rect x="48" y="34" width="2" height="2" fill="#f8c446"/>
+      <rect x="54" y="34" width="2" height="2" fill="#f8c446"/>
+      <rect x="50" y="34" width="4" height="2" fill="#e2602e"/>
+    </g>
+  </g>
+  <g class="lena">
+      <rect x="42" y="34" width="4" height="2" fill="#6e4628"/>
+      <rect x="58" y="34" width="4" height="2" fill="#6e4628"/>
+      <rect x="46" y="34" width="2" height="2" fill="#96643a"/>
+      <rect x="56" y="34" width="2" height="2" fill="#96643a"/>
+      <rect x="40" y="36" width="6" height="2" fill="#6e4628"/>
+      <rect x="58" y="36" width="6" height="2" fill="#6e4628"/>
+      <rect x="46" y="36" width="12" height="2" fill="#96643a"/>
+      <rect x="48" y="38" width="8" height="2" fill="#6e4628"/>
+      <rect x="42" y="38" width="4" height="2" fill="#787878"/>
+      <rect x="58" y="38" width="4" height="2" fill="#787878"/>
+  </g>
+
+  <!-- Piernas (no se sacuden) -->
+  <g class="piernas">
+      <rect x="8" y="26" width="4" height="2" fill="#82868e"/>
+      <rect x="20" y="26" width="4" height="2" fill="#82868e"/>
+      <rect x="8" y="28" width="4" height="2" fill="#82868e"/>
+      <rect x="20" y="28" width="4" height="2" fill="#82868e"/>
+      <rect x="8" y="30" width="4" height="2" fill="#82868e"/>
+      <rect x="20" y="30" width="4" height="2" fill="#82868e"/>
+      <rect x="8" y="32" width="4" height="2" fill="#82868e"/>
+      <rect x="20" y="32" width="4" height="2" fill="#82868e"/>
+      <rect x="8" y="34" width="4" height="2" fill="#82868e"/>
+      <rect x="20" y="34" width="4" height="2" fill="#82868e"/>
+      <rect x="6" y="36" width="6" height="2" fill="#82868e"/>
+      <rect x="20" y="36" width="6" height="2" fill="#82868e"/>
+      <rect x="4" y="38" width="8" height="2" fill="#82868e"/>
+      <rect x="22" y="38" width="8" height="2" fill="#82868e"/>
+  </g>
+
+  <!-- Humo que sale de la cara tras la llamarada -->
+  <rect class="humo" x="8" y="7" width="2" height="2" fill="#8a8d94"/>
+  <rect class="humo humo2" x="16" y="5" width="2" height="2" fill="#8a8d94"/>
+  <rect class="humo" x="24" y="7" width="2" height="2" fill="#8a8d94"/>
+
+  <!-- Cabeza: gorra, cara, hollín, ojos, boca y palito -->
+  <g class="cabeza">
+    <line class="palo" x1="30" y1="22.6" x2="51.2" y2="14" stroke="#7c522e" stroke-width="1.15" shape-rendering="auto"/>
+    <g class="gorra">
+      <rect x="10" y="8" width="10" height="2" fill="#54565e"/>
+      <rect x="10" y="10" width="4" height="2" fill="#54565e"/>
+      <rect x="6" y="10" width="4" height="2" fill="#3a3c42"/>
+      <rect x="14" y="10" width="12" height="2" fill="#3a3c42"/>
+      <rect x="4" y="12" width="24" height="2" fill="#3a3c42"/>
+      <rect x="4" y="14" width="24" height="2" fill="#3a3c42"/>
+      <rect x="28" y="14" width="8" height="2" fill="#2c2e34"/>
+    </g>
+    <g class="cara">
+      <rect x="2" y="16" width="28" height="2" fill="#82868e"/>
+      <rect x="0" y="18" width="32" height="2" fill="#82868e"/>
+      <rect x="0" y="20" width="32" height="2" fill="#82868e"/>
+      <rect x="0" y="22" width="32" height="2" fill="#82868e"/>
+      <rect x="2" y="24" width="28" height="2" fill="#82868e"/>
+    </g>
+    <g class="hollin">
+      <rect x="4" y="16" width="10" height="2" fill="#232327"/>
+      <rect x="18" y="16" width="10" height="2" fill="#232327"/>
+      <rect x="14" y="16" width="2" height="2" fill="#3d3d43"/>
+      <rect x="2" y="18" width="16" height="2" fill="#232327"/>
+      <rect x="20" y="18" width="10" height="2" fill="#232327"/>
+      <rect x="18" y="18" width="2" height="2" fill="#3d3d43"/>
+      <rect x="0" y="20" width="14" height="2" fill="#232327"/>
+      <rect x="16" y="20" width="16" height="2" fill="#232327"/>
+      <rect x="14" y="20" width="2" height="2" fill="#3d3d43"/>
+      <rect x="0" y="22" width="8" height="2" fill="#232327"/>
+      <rect x="10" y="22" width="14" height="2" fill="#232327"/>
+      <rect x="26" y="22" width="4" height="2" fill="#232327"/>
+      <rect x="8" y="22" width="2" height="2" fill="#3d3d43"/>
+      <rect x="24" y="22" width="2" height="2" fill="#3d3d43"/>
+      <rect x="4" y="24" width="8" height="2" fill="#232327"/>
+      <rect x="16" y="24" width="12" height="2" fill="#232327"/>
+      <rect x="12" y="24" width="2" height="2" fill="#3d3d43"/>
+    </g>
+    <g class="boca">
+      <rect x="12" y="22" width="8" height="2" fill="#f0968c"/>
+    </g>
+    <g class="ojo">
+      <rect x="6" y="18" width="4" height="2" fill="#f5f2e6"/>
+      <rect x="6" y="20" width="2" height="2" fill="#f5f2e6"/>
+      <rect x="8" y="20" width="2" height="2" fill="#1e1e1e"/>
+    </g>
+    <g class="ojo">
+      <rect x="22" y="18" width="4" height="2" fill="#f5f2e6"/>
+      <rect x="22" y="20" width="2" height="2" fill="#f5f2e6"/>
+      <rect x="24" y="20" width="2" height="2" fill="#1e1e1e"/>
+    </g>
+  </g>
+
+  <!-- Carbón que cae al sacudirse -->
+  <rect class="ceniza" x="5" y="25" width="1" height="1" fill="#232327"/>
+  <rect class="ceniza" x="12" y="25" width="1" height="1" fill="#232327"/>
+  <rect class="ceniza" x="19" y="25" width="1" height="1" fill="#232327"/>
+  <rect class="ceniza" x="27" y="25" width="1" height="1" fill="#232327"/>
+</svg>

@@ -17,5 +17,5 @@ window.GALERIA_CONFIG = {
 
   // Texto que aparece bajo el título, invitando a descargar las fotos.
   // Déjalo vacío ("") si no quieres mostrarlo.
-  TEXTO_UNA_A_UNA: "👇 Descarga solo las fotos que quieras 👇",
+  TEXTO_UNA_A_UNA: "👇Descarga👇",
 };
