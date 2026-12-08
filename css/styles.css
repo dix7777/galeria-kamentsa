@@ -48,8 +48,10 @@ html, body {
 @media (max-width: 420px) {
   .encabezado { padding-left: 4px; padding-right: 4px; }
   .titulo-fila { margin: 0 -4px; }
-  .icono-titulo { height: 27px; }
+  .icono-titulo { height: 29.7px; }   /* 10% más grande que antes (27px) */
   .encabezado .titulo-fila h1 { font-size: 1.3rem; }
+  /* "FOTOS" arriba y "I.E.B KAMENTSA" abajo, centrados */
+  .titulo-linea { display: block; }
 }
 .encabezado h1 {
   margin: 0;

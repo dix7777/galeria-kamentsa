@@ -149,7 +149,19 @@
 
   // ---------- Inicio ----------
   if (config.TITULO) {
-    el.titulo.textContent = config.TITULO;
+    // La primera palabra va aparte para que en el celular quede en su propia línea.
+    const palabras = config.TITULO.trim().split(/\s+/);
+    el.titulo.textContent = "";
+    const linea1 = document.createElement("span");
+    linea1.className = "titulo-linea";
+    linea1.textContent = palabras[0];
+    el.titulo.append(linea1);
+    if (palabras.length > 1) {
+      const linea2 = document.createElement("span");
+      linea2.className = "titulo-linea";
+      linea2.textContent = palabras.slice(1).join(" ");
+      el.titulo.append(" ", linea2);
+    }
     document.title = config.TITULO;
   }
 
